@@ -1,0 +1,999 @@
+/* =========================================
+   DOCTOR DASHBOARD - MAIN LAYOUT
+========================================= */
+
+.dashboard-page {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 30px;
+  background: #f4f7fc;
+  color: #172b50;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
+}
+
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 198px;
+  padding: 30px 36px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #1b2f70 0%, #2563eb 52%, #38bdf8 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  width: 255px;
+  height: 255px;
+  right: 85px;
+  top: -125px;
+  border: 30px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+}
+
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  right: -45px;
+  bottom: -105px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.welcome-banner>div:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  margin-bottom: 17px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.welcome-banner h1 {
+  margin: 0 0 11px;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.welcome-banner p {
+  margin: 0 0 17px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 13px;
+}
+
+.welcome-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.welcome-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  margin-right: 35px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  transform: rotate(-8deg);
+}
+
+/* =========================================
+   MAIN STATISTICS CARDS
+========================================= */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 23px;
+}
+
+.stat-card {
+  min-width: 0;
+  min-height: 163px;
+  padding: 20px;
+  border: 1px solid #e5ebf5;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(31, 54, 91, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(31, 54, 91, 0.08);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 21px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.stat-icon.blue {
+  background: #e0edff;
+  color: #2563eb;
+}
+
+.stat-icon.purple {
+  background: #eee8ff;
+  color: #7c3aed;
+}
+
+.stat-icon.orange {
+  background: #fff0d9;
+  color: #f97316;
+}
+
+.stat-icon.green {
+  background: #dcfce9;
+  color: #16a34a;
+}
+
+.stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #059669;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stat-card h2 {
+  margin: 0 0 6px;
+  color: #142d5b;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.stat-card>p {
+  margin: 0;
+  color: #60718e;
+  font-size: 12px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.dashboard-section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.section-heading h2 {
+  margin: 0 0 7px;
+  color: #142b53;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #8a9bb8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DATE FILTER
+========================================= */
+
+.dashboard-date-filter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+
+.dashboard-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dashboard-date-field label {
+  color: #334967;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-date-field input {
+  width: 117px;
+  height: 38px;
+  padding: 0 10px;
+  outline: none;
+  border: 1px solid #dce4f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334967;
+  font-family: inherit;
+  font-size: 11px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-date-field input:focus {
+  border-color: #3478f6;
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.1);
+}
+
+.dashboard-today-button {
+  height: 38px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dashboard-today-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   APPOINTMENT OVERVIEW CARDS
+========================================= */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 17px;
+}
+
+.overview-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 83px;
+  padding: 15px 17px;
+  border: 1px solid #e5ebf5;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(31, 54, 91, 0.06);
+}
+
+.overview-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.overview-icon.confirmed {
+  background: #dcfce9;
+  color: #16a34a;
+}
+
+.overview-icon.pending {
+  background: #fff2c9;
+  color: #e99a00;
+}
+
+.overview-icon.completed {
+  background: #e0edff;
+  color: #2563eb;
+}
+
+.overview-icon.cancelled {
+  background: #ffe2e2;
+  color: #ef4444;
+}
+
+.overview-card h3 {
+  margin: 0 0 3px;
+  color: #142d5b;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.overview-card p {
+  margin: 0;
+  color: #63758f;
+  font-size: 11px;
+}
+
+/* =========================================
+   RECENT APPOINTMENTS AND SCHEDULE
+========================================= */
+
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 25px;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  min-height: 205px;
+  padding: 22px;
+  border: 1px solid #e5ebf5;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(31, 54, 91, 0.035);
+}
+
+.dashboard-panel .section-heading {
+  margin-bottom: 20px;
+}
+
+.dashboard-panel .section-heading h2 {
+  font-size: 16px;
+}
+
+/* =========================================
+   RECENT APPOINTMENTS TABLE
+========================================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboard-table thead th {
+  padding: 13px 9px;
+  border-bottom: 1px solid #e8edf5;
+  color: #899ab5;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+  padding: 14px 9px;
+  border-bottom: 1px solid #f0f3f8;
+  color: #50627e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #19345f;
+  font-weight: 650;
+}
+
+.patient-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #edf4ff;
+  color: #2563eb;
+}
+
+/* =========================================
+   APPOINTMENT STATUS BADGES
+========================================= */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-badge.pending,
+.status-badge.scheduled,
+.status-badge.booked,
+.status-badge.waiting,
+.status-badge.awaiting,
+.status-badge.awaiting-confirmation,
+.status-badge.pending-confirmation,
+.status-badge.not-confirmed {
+  background: #fff2c9;
+  color: #c77700;
+}
+
+.status-badge.confirmed {
+  background: #dcfce9;
+  color: #15803d;
+}
+
+.status-badge.completed {
+  background: #dceaff;
+  color: #2563eb;
+}
+
+.status-badge.cancelled,
+.status-badge.canceled {
+  background: #ffe2e2;
+  color: #dc2626;
+}
+
+/* =========================================
+   APPOINTMENT SCHEDULE
+========================================= */
+
+.schedule-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #edf4ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  max-height: none;
+  padding-right: 0;
+  overflow: visible;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 67px 14px minmax(0, 1fr);
+  gap: 9px;
+  min-height: 76px;
+}
+
+.schedule-time {
+  padding-top: 3px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.schedule-line {
+  position: relative;
+  width: 2px;
+  min-height: 100%;
+  margin-left: 5px;
+  background: #dce8ff;
+}
+
+.schedule-line::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #dce8ff;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.schedule-details {
+  min-width: 0;
+  padding: 0 0 14px;
+}
+
+.schedule-details h4 {
+  margin: 0 0 5px;
+  color: #19345f;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.schedule-details p {
+  margin: 0 0 8px;
+  color: #8799b6;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 145px;
+  padding: 20px;
+  color: #9aabc3;
+  text-align: center;
+}
+
+.dashboard-empty svg {
+  margin-bottom: 10px;
+  color: #9bb8e8;
+}
+
+.dashboard-empty h3 {
+  margin: 0 0 7px;
+  color: #405574;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dashboard-empty p {
+  max-width: 280px;
+  margin: 0;
+  color: #91a0b7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+/* =========================================
+   SCROLLBAR MANAGEMENT
+========================================= */
+
+/* Remove internal vertical scrolling */
+.schedule-list {
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* Keep horizontal table scrolling only when necessary */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Prevent dashboard horizontal overflow */
+.dashboard-page,
+.dashboard-bottom,
+.dashboard-panel {
+  min-width: 0;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    padding: 22px;
+  }
+
+  .dashboard-stats,
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner {
+    min-height: 180px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 17px;
+  }
+
+  .welcome-banner {
+    min-height: 165px;
+    padding: 24px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 23px;
+  }
+
+  .welcome-icon {
+    width: 75px;
+    height: 75px;
+    margin-right: 5px;
+  }
+
+  .welcome-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-date-filter {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .dashboard-panel {
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    padding: 12px;
+  }
+
+  .welcome-banner {
+    min-height: 155px;
+    padding: 20px;
+    border-radius: 13px;
+  }
+
+  .welcome-tag {
+    margin-bottom: 12px;
+    font-size: 9px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 19px;
+  }
+
+  .welcome-banner p {
+    max-width: 230px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .welcome-date {
+    font-size: 10px;
+  }
+
+  .welcome-icon {
+    width: 48px;
+    height: 48px;
+    margin-right: 0;
+    border-radius: 13px;
+  }
+
+  .welcome-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dashboard-stats,
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 140px;
+    padding: 13px;
+  }
+
+  .stat-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+
+  .stat-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .stat-card h2 {
+    font-size: 23px;
+  }
+
+  .stat-card>p {
+    font-size: 10px;
+  }
+
+  .stat-trend {
+    font-size: 9px;
+  }
+
+  .dashboard-section {
+    margin-top: 25px;
+  }
+
+  .dashboard-date-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .dashboard-date-field input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-today-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .overview-card {
+    min-height: 73px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .overview-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .overview-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .overview-card h3 {
+    font-size: 18px;
+  }
+
+  .overview-card p {
+    font-size: 10px;
+  }
+
+  .dashboard-bottom {
+    gap: 13px;
+    margin-top: 18px;
+  }
+
+  .dashboard-panel {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .dashboard-panel .section-heading h2 {
+    font-size: 14px;
+  }
+
+  .dashboard-table thead th,
+  .dashboard-table tbody td {
+    padding: 11px 7px;
+    font-size: 10px;
+  }
+
+  .schedule-item {
+    grid-template-columns: 57px 12px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .schedule-time {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    min-height: 0;
+    height: auto;
+    padding: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    min-height: 0;
+    height: auto;
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   FIXED DOCTOR SIDEBAR
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 226px;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN CONTENT - SIDEBAR SPACE
+========================================= */
+
+/* Apply this class to the main content wrapper
+   containing Header and Dashboard */
+
+.main-content {
+  width: calc(100% - 226px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 226px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Header should remain inside main content */
+
+.main-content header {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   DASHBOARD PAGE
+========================================= */
+
+.dashboard-page {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 80px);
+  margin-left: 0;
+  padding: 30px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Prevent dashboard sections from exceeding width */
+
+.dashboard-page>*,
+.dashboard-stats,
+.overview-grid,
+.dashboard-bottom,
+.dashboard-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =========================================
+   REMOVE EXTRA PAGE SCROLLBAR
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-y: auto;
+}
+
+/* Keep schedule scrolling inside its own panel */
+
+.schedule-list {
+  max-height: 310px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    width: calc(100% - 200px);
+    margin-left: 200px;
+  }
+
+  .dashboard-page {
+    padding: 17px;
+  }
+}

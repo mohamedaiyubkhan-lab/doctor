@@ -1,0 +1,1036 @@
+/* =========================================
+   PRESCRIPTIONS PAGE
+========================================= */
+
+.prescription-page {
+  width: 100%;
+  padding: 24px;
+  color: #263247;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.prescription-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.prescription-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.prescription-header h2 {
+  margin: 0 0 7px;
+  color: #17233b;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.prescription-header p {
+  margin: 0;
+  color: #8791a3;
+  font-size: 14px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.prescription-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #6554d9;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.prescription-primary-btn:hover {
+  background: #5141c4;
+}
+
+.prescription-cancel-btn {
+  padding: 11px 18px;
+  border: 1px solid #dfe3eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #596579;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prescription-cancel-btn:hover {
+  background: #f5f6fa;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.prescription-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.prescription-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 105px;
+  padding: 19px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(28, 39, 65, 0.04);
+}
+
+.prescription-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #6554d9;
+}
+
+.prescription-stat-card span {
+  display: block;
+  margin-bottom: 7px;
+  color: #8993a6;
+  font-size: 12px;
+}
+
+.prescription-stat-card h3 {
+  margin: 0;
+  color: #263247;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.prescription-content {
+  padding: 22px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(28, 39, 65, 0.04);
+}
+
+.prescription-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.prescription-section-header h3 {
+  margin: 0 0 6px;
+  color: #263247;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.prescription-section-header p {
+  margin: 0;
+  color: #8993a6;
+  font-size: 12px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.prescription-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 310px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid #e2e6ee;
+  border-radius: 8px;
+  background: #fff;
+  color: #8993a6;
+}
+
+.prescription-search:focus-within {
+  border-color: #7164df;
+  box-shadow: 0 0 0 3px rgba(101, 84, 217, 0.08);
+}
+
+.prescription-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263247;
+  font-size: 12px;
+}
+
+.prescription-search input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.prescription-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.prescription-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.prescription-table thead {
+  background: #f7f8fc;
+}
+
+.prescription-table th {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e9ecf2;
+  color: #68748a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prescription-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #eef0f5;
+  color: #4c586d;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.prescription-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.prescription-patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #263247;
+  font-weight: 600;
+}
+
+.prescription-patient-cell svg {
+  color: #6554d9;
+  flex-shrink: 0;
+}
+
+.prescription-count {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f0edff;
+  color: #6554d9;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.prescription-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.prescription-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #e8eaf0;
+  border-radius: 7px;
+  background: #fff;
+  color: #68748a;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.prescription-actions button:hover {
+  border-color: #6554d9;
+  background: #f0edff;
+  color: #6554d9;
+}
+
+.prescription-actions button:last-child:hover {
+  border-color: #f0b7b7;
+  background: #fff0f0;
+  color: #e34b4b;
+}
+
+/* =========================================
+   EMPTY TABLE
+========================================= */
+
+.prescription-empty {
+  padding: 45px 15px !important;
+  text-align: center;
+  color: #9aa3b3 !important;
+}
+
+.prescription-empty svg {
+  color: #a8afbd;
+}
+
+.prescription-empty p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.prescription-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(16, 24, 43, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.prescription-modal {
+  width: 100%;
+  max-width: 850px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.prescription-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.prescription-modal-header h3 {
+  margin: 0 0 6px;
+  color: #263247;
+  font-size: 19px;
+}
+
+.prescription-modal-header p {
+  margin: 0;
+  color: #8993a6;
+  font-size: 12px;
+}
+
+.prescription-modal-header>button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border: none;
+  border-radius: 7px;
+  background: #f4f5f8;
+  color: #68748a;
+  cursor: pointer;
+}
+
+.prescription-modal-header>button:hover {
+  background: #eceef4;
+  color: #263247;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.prescription-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.prescription-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.prescription-field label {
+  color: #4b566b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prescription-field input,
+.prescription-field textarea,
+.prescription-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #e1e5ed;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #263247;
+  font-family: inherit;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.prescription-field input:focus,
+.prescription-field textarea:focus,
+.prescription-field select:focus {
+  border-color: #7164df;
+  box-shadow: 0 0 0 3px rgba(101, 84, 217, 0.08);
+}
+
+.prescription-field input::placeholder,
+.prescription-field textarea::placeholder {
+  color: #a5adbb;
+}
+
+.prescription-field input[readonly] {
+  background: #f5f6fa;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.prescription-field textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+/* =========================================
+   CUSTOM PATIENT SEARCH DROPDOWN
+========================================= */
+
+.prescription-patient-field {
+  position: relative;
+  min-width: 0;
+}
+
+.prescription-patient-search {
+  position: relative;
+  width: 100%;
+}
+
+.prescription-patient-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e1e5ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #8993a6;
+  transition: 0.2s ease;
+}
+
+.prescription-patient-input:focus-within {
+  border-color: #7164df;
+  box-shadow: 0 0 0 3px rgba(101, 84, 217, 0.08);
+}
+
+.prescription-patient-input>svg {
+  flex-shrink: 0;
+}
+
+.prescription-patient-input input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 11px 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #263247;
+  font-size: 12px;
+}
+
+.prescription-patient-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.prescription-patient-input input::placeholder {
+  color: #a5adbb;
+}
+
+.prescription-patient-dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid #e1e5ed;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 33, 63, 0.14);
+}
+
+.prescription-patient-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  color: #263247;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.prescription-patient-option:hover {
+  background: #f1f0ff;
+}
+
+.prescription-patient-option-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.prescription-patient-option-name svg {
+  flex-shrink: 0;
+  color: #6554d9;
+}
+
+.prescription-patient-option small {
+  flex-shrink: 0;
+  color: #8993a6;
+  font-size: 11px;
+}
+
+.prescription-patient-empty {
+  padding: 14px;
+  color: #8993a6;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   MEDICINE SECTION
+========================================= */
+
+.prescription-medicine-section {
+  margin-top: 10px;
+  padding: 18px;
+  border: 1px solid #eceef4;
+  border-radius: 10px;
+  background: #fafbfe;
+}
+
+.prescription-medicine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.prescription-medicine-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  color: #263247;
+  font-size: 14px;
+}
+
+.prescription-medicine-header h4 svg {
+  color: #6554d9;
+}
+
+.prescription-medicine-header p {
+  margin: 0;
+  color: #8993a6;
+  font-size: 11px;
+}
+
+.prescription-add-medicine-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid #dcd7ff;
+  border-radius: 7px;
+  background: #f0edff;
+  color: #6554d9;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prescription-add-medicine-btn:hover {
+  background: #e6e1ff;
+}
+
+.prescription-medicine-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 0.7fr 34px;
+  align-items: end;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #e9ecf2;
+}
+
+.prescription-medicine-row:first-of-type {
+  border-top: none;
+}
+
+.prescription-medicine-row .prescription-field {
+  min-width: 0;
+}
+
+.prescription-medicine-row .prescription-field input {
+  padding: 10px 9px;
+  font-size: 11px;
+}
+
+.prescription-remove-medicine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+  border: 1px solid #f2d4d4;
+  border-radius: 7px;
+  background: #fff;
+  color: #df5555;
+  cursor: pointer;
+}
+
+.prescription-remove-medicine:hover {
+  background: #fff0f0;
+  border-color: #e9a7a7;
+}
+
+/* =========================================
+   NOTES
+========================================= */
+
+.prescription-notes {
+  margin-top: 20px;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.prescription-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+}
+
+/* =========================================
+   VIEW MODAL
+========================================= */
+
+.prescription-view-modal {
+  max-width: 800px;
+}
+
+.prescription-view-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+  background: #fafbfe;
+}
+
+.prescription-view-details>div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.prescription-view-details span {
+  color: #8993a6;
+  font-size: 11px;
+}
+
+.prescription-view-details strong {
+  color: #263247;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.prescription-view-medicines {
+  margin-top: 24px;
+}
+
+.prescription-view-medicines h4,
+.prescription-view-notes h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: #263247;
+  font-size: 14px;
+}
+
+.prescription-view-medicines h4 svg {
+  color: #6554d9;
+}
+
+.prescription-view-notes {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #f7f8fc;
+}
+
+.prescription-view-notes p {
+  margin: 0;
+  color: #596579;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .prescription-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prescription-medicine-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prescription-remove-medicine {
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .prescription-page {
+    padding: 14px;
+  }
+
+  .prescription-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .prescription-header h2 {
+    font-size: 21px;
+  }
+
+  .prescription-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .prescription-content {
+    padding: 14px;
+  }
+
+  .prescription-section-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .prescription-search {
+    width: 100%;
+  }
+
+  .prescription-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-modal {
+    padding: 17px;
+  }
+
+  .prescription-medicine-section {
+    padding: 12px;
+  }
+
+  .prescription-medicine-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .prescription-medicine-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prescription-view-details {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .prescription-form-actions button {
+    flex: 1;
+  }
+
+  .prescription-patient-option {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .prescription-medicine-row {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-primary-btn {
+    width: 100%;
+  }
+}
+
+/* Pharmacy medicine dropdown */
+
+.prescription-medicine-row .prescription-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #d5dbea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.prescription-medicine-row .prescription-field select:focus {
+  border-color: #6554e8;
+  box-shadow: 0 0 0 3px rgba(101, 84, 232, 0.12);
+}
+
+.prescription-medicine-row .prescription-field select:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.medicine-inventory-count {
+  display: block;
+  margin-top: 7px;
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.medicine-inventory-warning {
+  display: block;
+  margin-top: 5px;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.medicine-inventory-empty {
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 13px;
+}
+
+/* Prescription date filters */
+
+.prescription-date-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+}
+
+.prescription-date-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+}
+
+.prescription-date-input input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+}
+
+.prescription-date-toolbar select {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.prescription-filter-btn {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.prescription-filter-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+.prescription-filter-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #edf0f5;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.prescription-filter-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.medicine-inventory-count {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+}
+
+.medicine-inventory-warning {
+  display: block;
+  margin-top: 5px;
+  color: #dc2626;
+}
+
+.medicine-inventory-empty {
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .prescription-date-toolbar {
+    width: 100%;
+  }
+
+  .prescription-date-input {
+    flex: 1;
+  }
+
+  .prescription-date-input input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prescription-date-toolbar select {
+    flex: 1;
+  }
+
+  .prescription-filter-info {
+    gap: 8px;
+  }
+}
